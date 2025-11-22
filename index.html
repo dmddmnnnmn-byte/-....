@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Time Jobs | 0770 533 0066</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+        :root {
+            --neon-primary: #ff6b6b; /* Pizza Red */
+            --neon-secondary: #ffa502; /* Cheese Orange */
+            --neon-blue: #4facfe; /* Corporate/Job Blue hint */
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: #121212;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* Dynamic Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 10s infinite ease-in-out;
+            opacity: 0.6;
+        }
+        
+        .orb-1 { width: 350px; height: 350px; background: #ff4757; top: -80px; left: -80px; animation-delay: 0s; }
+        .orb-2 { width: 400px; height: 400px; background: #ffa502; bottom: -100px; right: -100px; animation-delay: -2s; }
+        /* Blue tint added to orb 3 for "Professional/Job" vibe mixing with the pizza colors */
+        .orb-3 { width: 250px; height: 250px; background: #70a1ff; top: 40%; left: 30%; animation-delay: -5s; opacity: 0.3; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Main Glass Card */
+        .glass-card {
+            width: 360px;
+            padding: 50px 25px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(200%);
+            -webkit-backdrop-filter: blur(25px) saturate(200%);
+            border-radius: 35px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: white;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Iridescent Sheen */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -80%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-25deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+        
+        .glass-card:hover::before {
+            left: 180%;
+            transition: 0.8s;
+        }
+
+        /* Content Z-Index Layers */
+        .content-layer-1 { transform: translateZ(20px); }
+        .content-layer-2 { transform: translateZ(40px); }
+        .content-layer-3 { transform: translateZ(60px); }
+
+        /* Icon Styling */
+        .icon-wrapper {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 25px;
+            position: relative;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .main-icon {
+            font-size: 50px;
+            /* Gradient from Pizza Orange to Professional White/Blue */
+            background: linear-gradient(45deg, var(--neon-secondary), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(255, 165, 2, 0.6));
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--neon-secondary);
+            margin-top: 8px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 165, 2, 0.3);
+        }
+
+        .description {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 10px 0 20px 0;
+            line-height: 1.5;
+        }
+
+        .phone-display {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            background: rgba(0,0,0,0.2);
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* Neon Button - Hiring Theme */
+        .hiring-btn {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 18px 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                -5px -5px 15px rgba(255,255,255,0.05),
+                5px 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .hiring-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            /* Green gradient for WhatsApp */
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .hiring-btn:hover {
+            transform: scale(1.05) translateZ(10px);
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.4);
+            background: rgba(37, 211, 102, 0.1);
+        }
+
+        .hiring-btn:active {
+            transform: scale(0.98) translateZ(5px);
+        }
+
+        .hiring-btn i {
+            margin-left: 10px;
+            font-size: 22px;
+        }
+
+        /* Status Badge - Hiring */
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 150, 255, 0.15);
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            color: #4facfe;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: #4facfe;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #4facfe;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Main Physics Card -->
+    <div id="card" class="glass-card">
+        <!-- Hiring Badge -->
+        <div class="status-badge content-layer-1">
+            <div class="status-dot"></div> فرص عمل
+        </div>
+
+        <!-- 3D Icon: Chef/Job theme -->
+        <div class="icon-wrapper content-layer-2">
+            <!-- Using a combination of icons or a specific one like user-tag or file-contract -->
+            <i class="fa-solid fa-user-tie main-icon"></i>
+        </div>
+
+        <!-- Text Content -->
+        <div class="content-layer-1">
+            <h1>بيتزا تايم</h1>
+            <p class="subtitle">انضم إلى فريقنا</p>
+            <p class="description">نبحث عن موظفين شغوفين.<br>تواصل معنا لتقديم طلبك.</p>
+            <div class="phone-display">0770 533 0066</div>
+        </div>
+
+        <!-- Action Button: Direct to WhatsApp for Hiring -->
+        <a href="https://wa.me/9647705330066?text=مرحبا، أرغب بالتقديم على وظيفة في بيتزا تايم" target="_blank" class="hiring-btn content-layer-3">
+            <span>راسلنا للتوظيف</span>
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Direct Manipulation & Physics Logic
+        const card = document.getElementById('card');
+        const body = document.querySelector('body');
+
+        body.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 20; 
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 20;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        body.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            card.style.transition = 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        });
+
+        card.addEventListener('mouseenter', () => {
+            card.style.transition = 'none';
+        });
+
+        card.addEventListener('touchstart', () => {
+            card.style.transform = 'scale(0.97)';
+        });
+        card.addEventListener('touchend', () => {
+            card.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>
+
+
